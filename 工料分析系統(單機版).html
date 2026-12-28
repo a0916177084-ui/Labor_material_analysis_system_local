@@ -469,7 +469,7 @@
       <div class="form-grid" style="margin-bottom: 14px;">
         <div class="form-group">
           <label>工程名稱 (案名)</label>
-          <input type="text" id="entryProject" list="projectDatalist" class="form-control" placeholder="例如：桃園市龍潭區黃龍段304地號集合建築工程" oninput="onEntryProjectInput()" onchange="onEntryProjectInput()">
+          <input type="text" id="entryProject" list="projectDatalist" class="form-control" placeholder="例如：示範建案－陽光段100地號集合建築工程" oninput="onEntryProjectInput()" onchange="onEntryProjectInput()">
           <datalist id="projectDatalist"></datalist>
         </div>
         <div class="form-group">
@@ -955,7 +955,7 @@
       <div class="form-grid" style="margin-bottom: 14px;">
         <div class="form-group" style="grid-column: span 2;">
           <label>工程名稱 (案名) <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">(點「➕ 新增工程」可輸入新案名，或從右側切換既有工程編輯)</span></label>
-          <input type="text" id="settingsProjectName" list="projectDatalist" class="form-control" placeholder="例如：桃園市龍潭區黃龍段304地號集合建築工程" oninput="onSettingsProjectNameChange()" onchange="onSettingsProjectNameChange()">
+          <input type="text" id="settingsProjectName" list="projectDatalist" class="form-control" placeholder="例如：示範建案－陽光段100地號集合建築工程" oninput="onSettingsProjectNameChange()" onchange="onSettingsProjectNameChange()">
         </div>
         <div class="form-group">
           <label>快速切換已建檔工程</label>
@@ -1057,7 +1057,7 @@
       <!-- 1A. 常用工種清單 -->
       <div style="margin-bottom: 24px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-          <label style="font-weight: 700; font-size: 14.5px; color: var(--primary);">👷 常用工種清單（例如：模板工｜工｜2500｜顯文｜C04｜是）</label>
+          <label style="font-weight: 700; font-size: 14.5px; color: var(--primary);">👷 常用工種清單（例如：模板工｜工｜2500｜範例廠商A｜C04｜是）</label>
           <button type="button" class="btn btn-secondary btn-sm" onclick="addContractTradeSettingRow()">+ 新增常用工種</button>
         </div>
         <div class="table-responsive" style="max-height: 380px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px;">
@@ -1292,8 +1292,8 @@ function closeConfirmModal(accepted) {
 // --- 預設合約工種清單 ---
 const DEFAULT_CONTRACT_TRADE_CONFIGS = [
   { name: "紮筋工", unit: "工", unitCost: 0, vendor: "", contractCode: "", includeInProductivity: "是" },
-  { name: "模板工", unit: "工", unitCost: 2500, vendor: "顯文", contractCode: "C04", includeInProductivity: "是" },
-  { name: "模板清潔工", unit: "工", unitCost: 1600, vendor: "顯文", contractCode: "C04", includeInProductivity: "否" },
+  { name: "模板工", unit: "工", unitCost: 2500, vendor: "範例廠商A", contractCode: "C04", includeInProductivity: "是" },
+  { name: "模板清潔工", unit: "工", unitCost: 1600, vendor: "範例廠商A", contractCode: "C04", includeInProductivity: "否" },
   { name: "水電工", unit: "工", unitCost: 0, vendor: "", contractCode: "", includeInProductivity: "是" },
   { name: "消防工", unit: "工", unitCost: 0, vendor: "", contractCode: "", includeInProductivity: "是" },
   { name: "放樣工", unit: "工", unitCost: 0, vendor: "", contractCode: "", includeInProductivity: "是" },
@@ -2594,7 +2594,7 @@ function addContractTradeSettingRow(item = null) {
     <td><input type="text" class="inline-input st-name" value="${escapeHtml(d.name)}" placeholder="如：模板工"></td>
     <td><input type="text" class="inline-input st-unit text-center" value="${escapeHtml(d.unit || '工')}" placeholder="工"></td>
     <td><input type="number" step="1" class="inline-input st-cost text-right" value="${d.unitCost === 0 ? 0 : (d.unitCost || '')}" placeholder="0"></td>
-    <td><input type="text" class="inline-input st-vendor" value="${escapeHtml(d.vendor)}" placeholder="如：顯文"></td>
+    <td><input type="text" class="inline-input st-vendor" value="${escapeHtml(d.vendor)}" placeholder="如：範例廠商A"></td>
     <td><input type="text" class="inline-input st-contract" value="${escapeHtml(d.contractCode)}" placeholder="如：C04"></td>
     <td>
       <select class="inline-input st-incl">
@@ -3920,7 +3920,7 @@ function renderProductivityTab() {
     tbody.innerHTML = `
       <tr>
         <td colspan="15" class="text-center" style="padding: 32px; color: var(--text-muted);">
-          尚無廠商工率及利潤分析資料。請點擊右上角「<strong>+ 新增分析列</strong>」，或先點擊「<strong>載入測試範例</strong>」查看「顯文 / C04 / B2F / 全區」自動運算範例。
+          尚無廠商工率及利潤分析資料。請點擊右上角「<strong>+ 新增分析列</strong>」，或先點擊「<strong>載入測試範例</strong>」查看「範例廠商A / C04 / B2F / 全區」自動運算範例。
         </td>
       </tr>
     `;
@@ -3933,7 +3933,7 @@ function renderProductivityTab() {
       return `
         <tr data-prod-id="${escapeHtml(row.id)}">
           <td class="text-center" style="color:#64748b;">${idx + 1}</td>
-          <td><input type="text" list="settingsVendorDatalist" class="inline-input" value="${escapeHtml(row.vendor)}" placeholder="如：顯文" oninput="updateProdField('${row.id}', 'vendor', this.value)" onchange="updateProdField('${row.id}', 'vendor', this.value, true)"></td>
+          <td><input type="text" list="settingsVendorDatalist" class="inline-input" value="${escapeHtml(row.vendor)}" placeholder="如：範例廠商A" oninput="updateProdField('${row.id}', 'vendor', this.value)" onchange="updateProdField('${row.id}', 'vendor', this.value, true)"></td>
           <td><input type="text" list="settingsContractCodeDatalist" class="inline-input" value="${escapeHtml(row.contractCode)}" placeholder="如：C04" oninput="updateProdField('${row.id}', 'contractCode', this.value)" onchange="updateProdField('${row.id}', 'contractCode', this.value, true)"></td>
           <td><select class="inline-input floor-select" data-empty-label="-- 全部樓層 --" onchange="updateProdField('${row.id}', 'floor', this.value)">${buildFloorSelectHtml(row.floor, '-- 全部樓層 --')}</select></td>
           <td><select class="inline-input" onchange="updateProdField('${row.id}', 'location', this.value)">${buildLocationSelectHtml(row.location, '-- 全部位置 --')}</select></td>
@@ -4152,15 +4152,15 @@ function saveSettings() {
 
 function executeLoadSampleData() {
   const sampleScale = { basement: 3, above: 15, roof: 3, specialFloors: ["1MF", "9MF"], complexCount: 1, buildingCount: 2 };
-  const projectName = "桃園市龍潭區黃龍段304地號集合建築工程";
+  const projectName = "示範建案－陽光段100地號集合建築工程";
 
   const ensureTradeCfg = (cfg) => {
     const idx = contractTradeConfigs.findIndex(x => x.name === cfg.name);
     if (idx >= 0) contractTradeConfigs[idx] = Object.assign({}, contractTradeConfigs[idx], cfg);
     else contractTradeConfigs.unshift(cfg);
   };
-  ensureTradeCfg({ name: "模板工", unit: "工", unitCost: 2500, vendor: "顯文", contractCode: "C04", includeInProductivity: "是" });
-  ensureTradeCfg({ name: "模板清潔工", unit: "工", unitCost: 1600, vendor: "顯文", contractCode: "C04", includeInProductivity: "否" });
+  ensureTradeCfg({ name: "模板工", unit: "工", unitCost: 2500, vendor: "範例廠商A", contractCode: "C04", includeInProductivity: "是" });
+  ensureTradeCfg({ name: "模板清潔工", unit: "工", unitCost: 1600, vendor: "範例廠商A", contractCode: "C04", includeInProductivity: "否" });
   contractTradeList = contractTradeConfigs.map(t => t.name);
   safeSetStorage('ce_contract_trade_configs', JSON.stringify(contractTradeConfigs));
   safeSetStorage('ce_trades', JSON.stringify(contractTradeList));
@@ -4199,14 +4199,14 @@ function executeLoadSampleData() {
         { floor: "B2F", location: "全區", trade: "模板清潔工", am: 4, pm: 4, avg: 4.0, desc: "B2F 澆置前模板吹風清潔", category: "contract" }
       ],
       laborNonContract: [],
-      materialsContract: [{ floor: "B2F", location: "全區", name: "混泥土4000psi", unit: "M3", qty: 185.5, note: "台灣水泥 B2F 澆置", category: "contract" }],
+      materialsContract: [{ floor: "B2F", location: "全區", name: "混泥土4000psi", unit: "M3", qty: 185.5, note: "預拌廠A B2F 澆置", category: "contract" }],
       materialsNonContract: []
     }
   ];
 
   const sampleProdRow = {
     id: "sample_prod_1",
-    vendor: "顯文",
+    vendor: "範例廠商A",
     contractCode: "C04",
     floor: "B2F",
     location: "全區",
@@ -4231,12 +4231,12 @@ function executeLoadSampleData() {
 
   document.getElementById('entryProject').value = projectName;
   init();
-  showToast("✅ 已載入範例（顯文 C04 B2F 全區：工率 12 M2/工、廠商利潤 $476,840、利潤率 66.7%）！", "success");
+  showToast("✅ 已載入範例（範例廠商A C04 B2F 全區：工率 12 M2/工、廠商利潤 $476,840、利潤率 66.7%）！", "success");
 }
 
 function loadSampleData() {
   if (reports.length > 0 || productivityRows.length > 0) {
-    showConfirm("載入測試範例將保留您現有的正式紀錄，並加入包含「顯文 / C04 / B2F / 全區」的工率與利潤試算示範資料，是否繼續？", executeLoadSampleData);
+    showConfirm("載入測試範例將保留您現有的正式紀錄，並加入包含「範例廠商A / C04 / B2F / 全區」的工率與利潤試算示範資料，是否繼續？", executeLoadSampleData);
   } else {
     executeLoadSampleData();
   }
